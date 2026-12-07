@@ -456,7 +456,7 @@
         <div class="talk-avatar" id="custAvatar">👦🏻</div>
         <div class="talk-bubble">
           <div class="talk-role" id="custName">Customer 1</div>
-          <div class="talk-text" id="custText">I'd like to have yuzu soda, please.</div>
+          <div class="talk-text" id="custText">I'd like to have lemon soda, please.</div>
         </div>
         <button class="icon-btn" id="custSpeakBtn">🔊</button>
       </div>
@@ -468,7 +468,7 @@
       <div class="order-choices">
         <div class="choice-card" onclick="selectDrink('yuzu')">
           <span class="emoji">🍋🥤</span>
-          <span class="title">Yuzu Soda</span>
+          <span class="title">Lemon Soda</span>
         </div>
         <div class="choice-card" onclick="selectDrink('orange')">
           <span class="emoji">🍊🥤</span>
@@ -508,7 +508,7 @@
     <section id="screen-cook" class="screen">
       <div class="ticket-bar">
         <span id="ticketCust">Customer 1 / 5</span>
-        <span id="ticketDrink" style="color:var(--orange);">Yuzu Soda</span>
+        <span id="ticketDrink" style="color:var(--orange);">Lemon Soda</span>
       </div>
 
       <div class="step-dots" id="stepDots">
@@ -718,7 +718,7 @@
       2. I'd like to have [drink], please.
     */
     const WORDWALL_DATA = [
-      [ // Customer 1 (Tom - Yuzu)
+      [ // Customer 1 (Tom - Lemon)
         { 
           sentence: "How ________ I help you?", 
           options: ["can", "do"], 
@@ -727,7 +727,7 @@
           hint: "Asking how to assist the customer: 'can'" 
         },
         { 
-          sentence: "I'd ________ to have yuzu soda, please.", 
+          sentence: "I'd ________ to have lemon soda, please.", 
           options: ["like", "love"], 
           correct: "like", 
           emoji: "🍋", 
@@ -764,7 +764,7 @@
           hint: "Question word for offering service: 'How'" 
         }
       ],
-      [ // Customer 3 (Ken - Yuzu)
+      [ // Customer 3 (Ken - Lemon)
         { 
           sentence: "How ________ I help you today?", 
           options: ["can", "are"], 
@@ -773,14 +773,14 @@
           hint: "Auxiliary verb: 'can'" 
         },
         { 
-          sentence: "I'd like to ________ yuzu soda, please.", 
+          sentence: "I'd like to ________ lemon soda, please.", 
           options: ["have", "take"], 
           correct: "have", 
           emoji: "🍹", 
           hint: "Ordering expression: 'have'" 
         },
         { 
-          sentence: "I'd ________ to have yuzu soda, please.", 
+          sentence: "I'd ________ to have lemon soda, please.", 
           options: ["like", "want"], 
           correct: "like", 
           emoji: "🍋", 
@@ -810,7 +810,7 @@
           hint: "Offering help: 'can'" 
         }
       ],
-      [ // Customer 5 (Ben - Yuzu)
+      [ // Customer 5 (Ben - Lemon)
         { 
           sentence: "How can ________ help you?", 
           options: ["I", "me"], 
@@ -819,14 +819,14 @@
           hint: "Subject pronoun: 'I'" 
         },
         { 
-          sentence: "I'd ________ to have yuzu soda, please.", 
+          sentence: "I'd ________ to have lemon soda, please.", 
           options: ["like", "make"], 
           correct: "like", 
           emoji: "🍋", 
           hint: "Polite customer request: 'like'" 
         },
         { 
-          sentence: "I'd like ________ have yuzu soda, please.", 
+          sentence: "I'd like ________ have lemon soda, please.", 
           options: ["to", "in"], 
           correct: "to", 
           emoji: "🍹", 
@@ -908,7 +908,7 @@
       document.getElementById('custAvatar').textContent = cust.emoji;
       document.getElementById('custName').textContent = cust.name;
       
-      const drinkName = cust.drink === 'yuzu' ? 'yuzu soda' : 'orange soda';
+      const drinkName = cust.drink === 'yuzu' ? 'lemon soda' : 'orange soda';
       const line = `I'd like to have ${drinkName}, please.`;
       document.getElementById('custText').textContent = line;
       document.getElementById('custSpeakBtn').onclick = () => say(line);
@@ -925,7 +925,7 @@
         loadWordwallQuestion();
       } else {
         sfxErr();
-        say(`Look again! Customer wants ${cust.drink === 'yuzu' ? 'yuzu soda' : 'orange soda'}.`);
+        say(`Look again! Customer wants ${cust.drink === 'yuzu' ? 'lemon soda' : 'orange soda'}.`);
       }
     }
 
@@ -1007,7 +1007,7 @@
     function startCookingStage() {
       const cust = CUSTOMERS[currentCustIndex];
       document.getElementById('ticketCust').textContent = `Customer ${currentCustIndex + 1} / 5 · ${cust.name}`;
-      document.getElementById('ticketDrink').textContent = cust.drink === 'yuzu' ? 'Yuzu Soda 🍋' : 'Orange Soda 🍊';
+      document.getElementById('ticketDrink').textContent = cust.drink === 'yuzu' ? 'Lemon Soda 🍋' : 'Orange Soda 🍊';
 
       const isYuzu = cust.drink === 'yuzu';
       document.getElementById('syrupRect').setAttribute('fill', isYuzu ? 'url(#yuzuGrad)' : 'url(#orangeGrad)');
